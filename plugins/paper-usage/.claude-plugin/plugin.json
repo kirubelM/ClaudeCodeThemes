@@ -1,0 +1,1 @@
+{ "name": "paper-usage", "version": "0.2.0", "license": "MIT", "description": "Warm paper / midnight ink theme with a progress-bar band showing context, usage limits and cost.", "types": "./types/index.d.ts" }
