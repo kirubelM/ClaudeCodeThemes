@@ -5,7 +5,7 @@
     {
       "name": "paper-usage",
       "source": "./plugins/paper-usage",
-      "description": "Warm paper and midnight ink theme with animated sunset and aurora backdrops, iPhone-blue message bubbles, and a usage band showing context, limits and cost."
+      "description": "Warm paper and midnight ink theme with animated sunset, aurora and snow backdrops, iPhone-blue message bubbles, and a usage band showing context, limits and cost."
     }
   ]
 }

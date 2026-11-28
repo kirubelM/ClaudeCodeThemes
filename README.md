@@ -6,7 +6,7 @@ Themes and small interface mods for Claude Code.
 
 A warm paper theme (light) and midnight ink theme (dark) with:
 
-- Animated **sunset** and **aurora** backdrops. Switch with `/scene sunset` or `/scene aurora`.
+- Animated **sunset**, **aurora** and **snow** backdrops. Switch with `/scene sunset`, `/scene aurora` or `/scene snow`.
 - iPhone-blue message bubbles for your messages, with softer bubbles for replies.
 - A **usage band** above the prompt with progress bars for context fill, 5-hour and 7-day limits (when your plan reports them), and session cost.
 - Optional quiet ambient sound and a soft chime when a reply finishes. Turn it on with the speaker button in the session's title bar.

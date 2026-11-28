@@ -122,7 +122,51 @@ ${stars}
 <path class="g" d="M0 88 L8 80 L14 86 L24 74 L33 84 L44 78 L56 88 L68 76 L78 86 L90 78 L100 86 V100 H0Z"/>
 </svg>`
 
-const SCENES: Record<string, string> = { sunset: SCENE, aurora: AURORA }
+const flakes = Array.from({ length: 36 }, (_, i) => {
+  const x = (i * 29 + 5) % 100
+  const r = 0.35 + (i % 4) * 0.2
+  const dur = 9 + (i % 7) * 2.5
+  const delay = -(i * 1.3)
+  const drift = (i % 2 === 0 ? 1 : -1) * (2 + (i % 3))
+
+  return `<circle class="f" cx="${x}" cy="-3" r="${r}" style="animation-duration:${dur}s;animation-delay:${delay}s;--d:${drift}px"/>`
+}).join('')
+
+const SNOW = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+<style>
+.sky{fill:url(#sdayg)}
+.f{fill:#ffffff;opacity:.9;animation-name:fall;animation-iteration-count:infinite;animation-timing-function:linear}
+.moon{fill:#f5f7ff;opacity:0}
+.h1{fill:#f4f8fc}
+.h2{fill:#e3edf6}
+.t{fill:#5f7f8f}
+.tl{fill:#eaf2f8}
+@keyframes fall{0%{transform:translate(0,0)}50%{transform:translate(var(--d),55px)}100%{transform:translate(0,110px)}}
+@media (prefers-color-scheme: dark){
+.sky{fill:url(#snightg)}
+.f{fill:#dfe9ff;opacity:.85}
+.moon{opacity:.9}
+.h1{fill:#c9d6ea}
+.h2{fill:#9fb1cf}
+.t{fill:#0f1a2c}
+.tl{fill:#b8c8e2}
+}
+@media (prefers-reduced-motion: reduce){.f{animation:none;transform:translateY(40px)}}
+</style>
+<defs>
+<linearGradient id="sdayg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe0ee"/><stop offset="1" stop-color="#eaf1f7"/></linearGradient>
+<linearGradient id="snightg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1226"/><stop offset="1" stop-color="#22385a"/></linearGradient>
+</defs>
+<rect class="sky" width="100" height="100"/>
+<circle class="moon" cx="78" cy="18" r="6"/>
+${flakes}
+<path class="h2" d="M0 74 Q25 64 52 72 T100 70 V100 H0Z"/>
+<path class="t" d="M12 78 L17 60 L22 78Z M17 70 L23 54 L29 70Z M82 80 L88 58 L94 80Z M74 76 L79 62 L84 76Z"/>
+<path class="tl" d="M17 60 L15 64 L19 64Z M23 54 L21 58 L25 58Z M88 58 L86 62 L90 62Z M79 62 L77 66 L81 66Z"/>
+<path class="h1" d="M0 86 Q30 76 60 86 T100 84 V100 H0Z"/>
+</svg>`
+
+const SCENES: Record<string, string> = { sunset: SCENE, aurora: AURORA, snow: SNOW }
 
 const note: ThemeMessageRule = { radius: 12, paddingX: 14, paddingY: 10 }
 
@@ -204,7 +248,7 @@ export const register: Register = on => {
     const wanted = e.args.trim().toLowerCase()
 
     if (!(wanted in SCENES)) {
-      return { text: `Scenes: ${Object.keys(SCENES).join(', ')}. Now showing ${scene}. Use /scene aurora or /scene sunset.` }
+      return { text: `Scenes: ${Object.keys(SCENES).join(', ')}. Now showing ${scene}. Use /scene sunset, /scene aurora or /scene snow.` }
     }
     scene = wanted
     await setScene($, scene)
@@ -218,7 +262,7 @@ export const register: Register = on => {
     if (unpainted !== undefined) {
       $.ui.toast(unpainted)
     }
-    await $.command.register({ name: 'scene', description: 'Change the backdrop: sunset or aurora' })
+    await $.command.register({ name: 'scene', description: 'Change the backdrop: sunset, aurora or snow' })
     const set = await setScene($, scene)
 
     if (!set.isDrawn) {
