@@ -310,7 +310,7 @@ export const register: Register = on => {
     return (
       <Box>
         {meters.map(m => (
-          <Text key={m.label} color={m.percent >= 90 ? '#b3392f' : m.percent >= 70 ? '#a86f14' : '#4e7d3a'}>
+          <Text key={m.label} weight="bold" color={m.percent >= 90 ? 'error' : m.percent >= 70 ? 'warning' : 'success'}>
             {m.label} {bar(m.percent)} {Math.round(m.percent)}%{'   '}
           </Text>
         ))}
